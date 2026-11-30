@@ -1072,6 +1072,45 @@ button:focus-visible {
 .cards.single {
   grid-template-columns: 1fr;
 }
+.tz {
+  display: flex;
+  width: -webkit-fit-content;
+  width: fit-content;
+  align-items: center;
+  gap: 7px;
+  margin-top: 9px;
+  color: var(--muted);
+  font-size: 12.5px;
+  text-decoration: none;
+  transition: color 0.18s ease;
+}
+
+.tz:hover {
+  color: #fff;
+}
+
+.tz svg {
+  width: 13px;
+  height: 13px;
+  fill: currentColor;
+  opacity: 0.75;
+}
+
+.tz-time {
+  color: #fff;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.tz-zone {
+  color: var(--faint);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
 
 @media (prefers-reduced-motion: reduce) {
   *,

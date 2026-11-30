@@ -32,6 +32,36 @@
     yearEl.textContent = String(new Date().getFullYear());
   }
 
+  var clockEl = document.getElementById("clock");
+  if (clockEl) {
+    var clockFormat;
+    try {
+      clockFormat = new Intl.DateTimeFormat("en-US", {
+        timeZone: "America/Chicago",
+        hour: "numeric",
+        minute: "2-digit",
+        hour12: true
+      });
+    } catch (e) {
+      clockFormat = null;
+    }
+
+    function renderClock() {
+      var now = new Date();
+      var label;
+      if (clockFormat) {
+        label = clockFormat.format(now);
+      } else {
+        label = now.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+      }
+      clockEl.textContent = label;
+      clockEl.setAttribute("datetime", now.toISOString());
+    }
+
+    renderClock();
+    setInterval(renderClock, 15000);
+  }
+
   function legacyCopy(value) {
     var field = document.createElement("textarea");
     field.value = value;
